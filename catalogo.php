@@ -25,16 +25,9 @@ include 'includes/header.php';
          data-tipo="<?= htmlspecialchars($p['tipo']) ?>"
          data-texto="<?= htmlspecialchars(mb_strtolower($p['nombre'].' '.$p['pais'].' '.$p['calibre'])) ?>">
       <div class="card h-100 shadow-sm">
-        <?php if (!empty($p['imagen'])): ?>
-          <img src="<?= htmlspecialchars($p['imagen']) ?>"
-               class="card-img-top"
-               alt="<?= htmlspecialchars($p['nombre']) ?>"
-               style="height: 180px; width: 100%; object-fit: contain; background-color: #f8f9fa; padding: 10px;">
-        <?php else: ?>
-          <div class="card-img-top placeholder-img d-flex align-items-center justify-content-center">
-            <i class="bi bi-crosshair fs-1"></i>
-          </div>
-        <?php endif; ?>
+        <div class="card-img-top placeholder-img d-flex align-items-center justify-content-center">
+          <i class="bi bi-crosshair fs-1"></i>
+        </div>
         <div class="card-body">
           <h5 class="card-title"><?= htmlspecialchars($p['nombre']) ?></h5>
           <span class="badge <?= $p['tipo']==='Revólver' ? 'bg-secondary' : 'bg-dark' ?> mb-2"><?= $p['tipo'] ?></span>
@@ -81,5 +74,4 @@ include 'includes/header.php';
     </div>
   </div>
 </div>
-<?php include 'includes/footer.php'; 
-?>
+<?php include 'includes/footer.php'; ?>
